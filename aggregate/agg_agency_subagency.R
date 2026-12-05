@@ -33,13 +33,15 @@ ag_at <- emp |>
   # not-specified pay plan (* or **) gives NULL rather than 0, under the same
   # unknown-code rule as appointee.
   mutate(ex_pay_plan = cast(pay_plan_known == "EX", int8())) |>
-  # appointee is in the grain but cannot split a group: it is a function of
-  # appointment_type_code and ex_pay_plan. The raw appointment_type_code keeps
-  # the sentinels as their own categories, and the three-valued ex_pay_plan
-  # carries the only part of the pay plan appointee reads. Were ex_pay_plan
-  # built from the raw code, a ** pay plan would share ex_pay_plan = 0 with a
-  # GS pay plan while carrying appointee NULL instead of 0, and the group
-  # would split.
+  # appointee is in the grain and can split a group only through pay plan IG.
+  # appointee reads appointment_type_code and pay plan EX or IG, while
+  # ex_pay_plan flags EX alone, so an IG row (ex_pay_plan = 0, appointee = 1)
+  # forms its own row beside non-appointees with the same appointment type.
+  # The counts are unaffected because appointee is a grouping key.
+  # ex_pay_plan stays EX alone because its name and the BigQuery schema are
+  # published. Were ex_pay_plan built from the raw code, a ** pay plan would
+  # share ex_pay_plan = 0 with a GS pay plan while carrying appointee NULL
+  # instead of 0, and the group would split there too.
   count(date, year, month,
         agency_code, agency,
         agency_code_fwoc, agency_fwoc,

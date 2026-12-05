@@ -3,7 +3,8 @@
 #          denominators behind politicization ratios, from the emp hive at the
 #          agency and subagency levels, published to the R2 bucket as CSV
 #          under export/aggregates/. One row per period x unit, wide: four
-#          appointee numerators (all, PAS, Schedule C, noncareer SES) and two
+#          appointee numerators (all, EX and IG pay plans, Schedule C,
+#          noncareer SES) and two
 #          denominators (managers, career SES). The NSFTP and all-employee
 #          denominators are in the counts files (agg_counts.R), joined on the
 #          period and unit keys. No ratios are computed; a user divides
@@ -99,7 +100,7 @@ pol_level <- function(ds, unit, attrs) {
         supervisory_status_code %in% not_specified_codes,
         NA_character_, supervisory_status_code
       ),
-      # All appointees: appointment type 34/44/55 or pay plan EX. Either
+      # All appointees: appointment type 34/44/55 or pay plan EX or IG. Either
       # reported signal is enough for a 1, so an EX row with no appointment
       # type is still an appointee. A 0 needs both codes reported and neither
       # firing: a GS pay plan does not rule out an appointee (Schedule C
@@ -107,11 +108,18 @@ pol_level <- function(ds, unit, attrs) {
       # appointment type stays NULL.
       is_app_all = cast(
         appt_code == "34" | appt_code == "44" | appt_code == "55" |
-          pay_plan_known == "EX",
+          pay_plan_known == "EX" | pay_plan_known == "IG",
         int8()
       ),
-      # PAS: Presidential appointment with Senate confirmation, pay plan EX.
-      is_app_pas = cast(pay_plan_known == "EX", int8()),
+      # EX and IG pay plans. Named for the pay plans, not PAS: most PAS
+      # appointees are on EX, but ambassadors, US attorneys, US marshals and
+      # part-time board members are PAS on other pay plans. IG is the pay plan
+      # of the Inspectors General of establishments, who are PAS and were on EX
+      # until the Inspector General Reform Act of 2008.
+      is_app_ex_ig = cast(
+        pay_plan_known == "EX" | pay_plan_known == "IG",
+        int8()
+      ),
       # Schedule C: 34 is the permanent variant, retired 1993-03-31, and 44 the
       # nonpermanent one. Counting them together keeps the series continuous
       # across that code change.
@@ -129,7 +137,7 @@ pol_level <- function(ds, unit, attrs) {
     group_by(!!!syms(c(period, unit, attrs))) |>
     summarize(
       n_app_all = sum(is_app_all, na.rm = TRUE),
-      n_app_pas = sum(is_app_pas, na.rm = TRUE),
+      n_app_ex_ig = sum(is_app_ex_ig, na.rm = TRUE),
       n_app_sc = sum(is_app_sc, na.rm = TRUE),
       n_app_na_ses = sum(is_app_na_ses, na.rm = TRUE),
       n_denom_mngr = sum(is_denom_mngr, na.rm = TRUE),

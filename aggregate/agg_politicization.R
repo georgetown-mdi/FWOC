@@ -2,7 +2,7 @@
 # Purpose: Stacked politicization tables for Superset at three aggregation
 #          levels (gov, agency, subagency). Users choose a denominator
 #          (NSFTP, Managers, Career SES) and filter by appointee type
-#          (All, PAS, SC, NA-SES). Metric: SUM(n_app) / MAX(n_denom)
+#          (All, EX/IG, SC, NA-SES). Metric: SUM(n_app) / MAX(n_denom)
 
 library(arrow)
 library(dplyr)
@@ -41,8 +41,9 @@ flat <- emp |>
   prep() |>
   filter(year >= 1982L) |>
   mutate(
-    # prep() already derives this as `appointee` (pay plan EX or appt type
-    # 34/44/55). Aliased rather than restated so the two cannot drift apart.
+    # prep() already derives this as `appointee` (pay plan EX or IG or appt
+    # type 34/44/55). Aliased rather than restated so the two cannot drift
+    # apart.
     is_all = appointee,
     # The single-code flags read prep()'s appt_code, pay_plan_known and
     # supv_code, which are the raw codes with OPM's not-specified sentinels
@@ -50,7 +51,12 @@ flat <- emp |>
     # when it does not, NULL when the code is unknown. The sums below use
     # na.rm = TRUE, so an unknown row sits outside both the numerator and the
     # denominator rather than being reported as a definite non-member.
-    is_pas = cast(pay_plan_known == "EX", int8()),
+    # Named for the pay plans, not PAS: most PAS appointees are on EX, but
+    # ambassadors, US attorneys, US marshals and part-time board members are
+    # PAS on other pay plans. IG is the pay plan of the Inspectors General of
+    # establishments, who are PAS and were on EX until the Inspector General
+    # Reform Act of 2008.
+    is_ex_ig = cast(pay_plan_known == "EX" | pay_plan_known == "IG", int8()),
     # Both codes are Schedule C: 34 is the permanent variant, retired
     # 1993-03-31, and 44 the nonpermanent one. Counting them together keeps the
     # SC series continuous across that code change.
@@ -72,7 +78,7 @@ flat <- emp |>
   group_by(date, year, month, !!!syms(pol_grp_sub)) |>
   summarize(
     n_app_all    = sum(is_all, na.rm = TRUE),
-    n_app_pas    = sum(is_pas, na.rm = TRUE),
+    n_app_ex_ig  = sum(is_ex_ig, na.rm = TRUE),
     n_app_sc     = sum(is_sc, na.rm = TRUE),
     n_app_na_ses = sum(is_na_ses, na.rm = TRUE),
     n_denom_nsftp  = sum(is_nsftp, na.rm = TRUE),
@@ -99,7 +105,7 @@ stack <- function(df) {
                  names_prefix = "n_denom_",
                  values_to = "n_denom")
 
-  app_labels <- c(all = "All", pas = "PAS", sc = "SC", na_ses = "NA-SES")
+  app_labels <- c(all = "All", ex_ig = "EX/IG", sc = "SC", na_ses = "NA-SES")
   denom_labels <- c(nsftp = "NSFTP", mngr = "Managers", ca_ses = "Career SES")
 
   # For each observed date-agency, crossing() creates a row for each

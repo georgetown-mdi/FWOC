@@ -119,8 +119,8 @@ A record is not always a distinct person. The employee identifier in the FOIA da
 
 | Column | Files | Definition |
 |---|---|---|
-| `n_app_all` | politicization | Political appointees: appointment type 34, 44 or 55, or pay plan EX |
-| `n_app_pas` | politicization | Presidential appointees with Senate confirmation: pay plan EX |
+| `n_app_all` | politicization | Political appointees: appointment type 34, 44 or 55, or pay plan EX or IG |
+| `n_app_ex_ig` | politicization | Pay plan EX or IG, which covers most but not all presidential appointees with Senate confirmation (PAS) |
 | `n_app_sc` | politicization | Schedule C appointees: appointment type 34 or 44 |
 | `n_app_na_ses` | politicization | Noncareer Senior Executive Service: appointment type 55 |
 | `n_denom_mngr` | politicization | Managers: any reported supervisory status other than 8, All other positions. Under OPM's current codes that is 2 supervisor or manager, 4 supervisor, 5 management official, 6 leader and 7 team leader |
@@ -130,17 +130,19 @@ A record is not always a distinct person. The employee identifier in the FOIA da
 
 Schedule C codes 34 and 44 are counted together. Code 34 is the permanent variant, retired on March 31, 1993, and code 44 the nonpermanent one, so combining them keeps the series continuous across that change.
 
+Pay plans EX and IG are counted together. Pay plan IG covers the Inspectors General of the establishments named in the Inspector General Act of 1978, who are appointed by the President with Senate confirmation. The Inspector General Reform Act of 2008 (Public Law 110-409) set their pay at level III of the Executive Schedule plus 3 percent, and OPM created pay plan IG for them. Most moved from pay plan EX to pay plan IG, and a few agencies still report their Inspector General on EX. Counting both keeps the series continuous across that change. Most PAS appointees are on these two pay plans, but not all. Ambassadors are on the Foreign Service pay plans, and the Foreign Service is not in the data. US Attorneys are on the AD pay plan, US Marshals on the GS or SL pay plan, and members of part-time boards and councils are paid per day or when actually employed. The column is named for the pay plans so that it is not read as a count of all PAS appointees.
+
 The politicization files start in 1982, when appointment type labels become available.
 
 # Unknown Codes
 
 A code in the individual-level data is unknown when it is missing or when OPM reports it as not specified, which OPM marks with `*` or `**`. Every count other than `n_all` is a count of records that definitely meet one or more conditions.
 
-For the single-code counts, PAS, Schedule C, noncareer SES, managers and career SES, a record counts when its reported code satisfies the condition and does not count otherwise.
+For the single-code counts, EX and IG, Schedule C, noncareer SES, managers and career SES, a record counts when its reported code satisfies the condition and does not count otherwise.
 
 For `n_nsftp`, two conditions must both hold, a full-time schedule and a permanent appointment. A record is coded NSFTP when both reported codes satisfy the conditions. It is excluded when either code fails to satisfy the conditions, even if the other is unknown, because the record cannot be NSFTP either way. A record is not counted as NSFTP if one code satisfies the condition but the other is unknown.
 
-For `n_app_all`, satisfying either of the two conditions is sufficient. A record counts as an appointee when its reported appointment type is 34, 44 or 55 or its reported pay plan is EX, even if the other code is unknown.
+For `n_app_all`, satisfying either of the two conditions is sufficient. A record counts as an appointee when its reported appointment type is 34, 44 or 55 or its reported pay plan is EX or IG, even if the other code is unknown.
 
 The practical consequence is that a subset count can be smaller than it would be with complete data, and the subsets need not sum to `n_all`. This matters most for `n_nsftp` before 1986. OPM did not report an appointment type for about 14 percent of employment records from 1973 to 1981 and for a declining share through 1985, and those records are excluded from `n_nsftp` even where their work schedule is full-time.
 
@@ -152,7 +154,7 @@ The practical consequence is that a subset count can be smaller than it would be
 
 **Join on codes, and check them across periods.** A unit's name at census date *t* can differ from its name at *t*+1, so a join on names drops rows whenever a name changes. Join on the FWOC codes instead. Codes are more stable but not fixed. A unit can move to a new code, as the Agency for International Development did, and the subagency file for one period may list a unit under a code that the next period does not use. When a joined series shows a break, compare the unit's rows in the two files period by period before concluding that the workforce changed.
 
-**Overlapping appointee categories.** The three appointee categories are not mutually exclusive. A small number of records carry pay plan EX together with a Schedule C or noncareer SES appointment type, so `n_app_pas`, `n_app_sc` and `n_app_na_ses` added together can slightly exceed `n_app_all`, which counts each record once. Use `n_app_all` for the total.
+**Overlapping appointee categories.** The three appointee categories are not mutually exclusive. A small number of records carry pay plan EX or IG together with a Schedule C or noncareer SES appointment type, so `n_app_ex_ig`, `n_app_sc` and `n_app_na_ses` added together can slightly exceed `n_app_all`, which counts each record once. Use `n_app_all` for the total.
 
 **Reading the files in R.** Read every column as character first if you want to preserve codes exactly, then convert the counts. For example:
 

@@ -74,10 +74,15 @@ prep <- function(ds) {
         supervisory_status_code %in% not_specified_codes,
         NA_character_, supervisory_status_code
       ),
-      # appointee: 1 = appointment type 34/44/55 or pay plan EX, 0 = careerist,
-      # NULL = undetermined. Three-valued: either reported signal is enough for
-      # a 1, so an EX row with no appointment type is an appointee. A 0 needs
-      # both codes reported and neither firing. Anything else is NULL.
+      # appointee: 1 = appointment type 34/44/55 or pay plan EX or IG, 0 =
+      # careerist, NULL = undetermined. Three-valued: either reported signal is
+      # enough for a 1, so an EX row with no appointment type is an appointee.
+      # A 0 needs both codes reported and neither firing. Anything else is
+      # NULL.
+      #
+      # IG is the pay plan of the Inspectors General of establishments, who are
+      # PAS. The Inspector General Reform Act of 2008 moved them off EX, so
+      # counting IG keeps the series continuous across that change.
       #
       # KEEP the NULL -- do NOT coalesce it to 0/1. A GS pay plan does not rule
       # out an appointee (Schedule C appointees are routinely GS-graded), so a
@@ -87,7 +92,7 @@ prep <- function(ds) {
       # correct. See superset_rate_queries.md (internal).
       appointee = cast(
         appt_code == "34" | appt_code == "44" | appt_code == "55" |
-          pay_plan_known == "EX",
+          pay_plan_known == "EX" | pay_plan_known == "IG",
         int8()
       ),
       # DoD-only consolidation: for the DoD group (agency_code_fwoc == "DD"),
