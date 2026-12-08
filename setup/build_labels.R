@@ -189,6 +189,19 @@ occ_map |>
   filter(label == "GAO EVALUATOR" | label == "AUTOPSY ASSISTANT") |>
   arrange(label, date_from) # correct cases retained
 
+# OPM's 2026-12 table lists 1109 (GRANT MANAGEMENT) twice from 2010-12-01: the
+# CurrentValues row and a new PastValues row that ends 2026-10-31. The two
+# windows overlap under one label, and overlap_resolutions.csv cannot choose
+# between them because it chooses between differing labels. Where rows share a
+# code, label and start date, keep the row with the latest end date. The shorter
+# window lies inside the longer one, so no date loses its label. If OPM later
+# moves the current row's start to 2026-11-01, the two rows no longer share a
+# start date and both are kept.
+occ_map <- occ_map |>
+  group_by(code, label, date_from) |>
+  filter(date_to == max(date_to)) |>
+  ungroup()
+
 occ_map <- clean_and_guard(occ_map, "occ_labels.csv")
 write_csv(occ_map, file = "metadata/labels/occ_labels.csv", na = "")
 
