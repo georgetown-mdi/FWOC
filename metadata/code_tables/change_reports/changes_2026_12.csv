@@ -1,0 +1,185 @@
+change,key,detail,input
+added,DD28|2026-11-01,,agency_subelement
+added,DD48|2026-11-01,,agency_subelement
+added,DJ07|2026-11-01,,agency_subelement
+changed,DD28|1986-09-01,date_to: NA -> 2026-10-31,agency_subelement
+changed,DD48|2005-02-01,date_to: NA -> 2026-10-31,agency_subelement
+changed,DJ07|2026-08-01,label: BUREAU OF JUSTICE GRANTS -> OFFICE OF JUSTICE PROGRAMS; date_to: NA -> 2026-10-31,agency_subelement
+added,20|2026-11-01,,appointment_type_code
+changed,20|1982-01-01,date_to: NA -> 2026-10-31,appointment_type_code
+added,020000198,,DutyStations
+added,020065063,,DutyStations
+added,020160198,,DutyStations
+added,020315198,,DutyStations
+added,020360063,,DutyStations
+added,020465198,,DutyStations
+added,020500063,,DutyStations
+added,020520198,,DutyStations
+added,020630198,,DutyStations
+added,020769063,,DutyStations
+added,020848198,,DutyStations
+added,020875063,,DutyStations
+added,020959198,,DutyStations
+added,021060198,,DutyStations
+added,021070198,,DutyStations
+added,021140198,,DutyStations
+added,021210198,,DutyStations
+added,021233063,,DutyStations
+added,021313198,,DutyStations
+added,021465063,,DutyStations
+added,021902063,,DutyStations
+added,022750063,,DutyStations
+added,022100198,,DutyStations
+added,022122063,,DutyStations
+added,022140198,,DutyStations
+added,022171063,,DutyStations
+added,022174063,,DutyStations
+added,022540063,,DutyStations
+added,022595198,,DutyStations
+added,021900198,,DutyStations
+added,022820063,,DutyStations
+added,132221145,,DutyStations
+removed,020000201,,DutyStations
+removed,020065263,,DutyStations
+removed,020160201,,DutyStations
+removed,020308201,,DutyStations
+removed,020315201,,DutyStations
+removed,020360263,,DutyStations
+removed,020465201,,DutyStations
+removed,020500263,,DutyStations
+removed,020520201,,DutyStations
+removed,020598280,,DutyStations
+removed,020630201,,DutyStations
+removed,020769263,,DutyStations
+removed,020848201,,DutyStations
+removed,020875263,,DutyStations
+removed,020959201,,DutyStations
+removed,021060201,,DutyStations
+removed,021070201,,DutyStations
+removed,021140280,,DutyStations
+removed,021140201,,DutyStations
+removed,021210201,,DutyStations
+removed,021233263,,DutyStations
+removed,021313201,,DutyStations
+removed,021406280,,DutyStations
+removed,021465263,,DutyStations
+removed,021604201,,DutyStations
+removed,021900201,,DutyStations
+removed,021902263,,DutyStations
+removed,022750263,,DutyStations
+removed,022040280,,DutyStations
+removed,022100201,,DutyStations
+removed,022122263,,DutyStations
+removed,022140280,,DutyStations
+removed,022140201,,DutyStations
+removed,022171263,,DutyStations
+removed,022174263,,DutyStations
+removed,022275280,,DutyStations
+removed,022540263,,DutyStations
+removed,022595201,,DutyStations
+removed,022820263,,DutyStations
+removed,022850280,,DutyStations
+changed,021600198,County: PRINCE OF WALES-OUTER KETCHIKAN -> PRINCE OF WALES-HYDER CENSUS AREA,DutyStations
+changed,240000510,County: BALTIMORE -> BALTIMORE CITY,DutyStations
+changed,240050510,County: BALTIMORE -> BALTIMORE CITY,DutyStations
+changed,240582510,County: BALTIMORE -> BALTIMORE CITY,DutyStations
+changed,290000510,County: SAINT LOUIS -> SAINT LOUIS CITY,DutyStations
+changed,297080510,County: SAINT LOUIS -> SAINT LOUIS CITY,DutyStations
+changed,510000630,County: FREDERICKSBURG -> FREDERICKSBURG CITY,DutyStations
+changed,510000600,County: FAIRFAX -> FAIRFAX CITY,DutyStations
+changed,510000610,County: FALLS CHURCH -> FALLS CHURCH CITY,DutyStations
+changed,510000683,County: MANASSAS -> MANASSAS CITY,DutyStations
+changed,510000840,County: WINCHESTER -> WINCHESTER CITY,DutyStations
+changed,510000685,County: MANASSAS PARK -> MANASSAS PARK CITY,DutyStations
+changed,510000760,County: RICHMOND -> RICHMOND CITY,DutyStations
+changed,510000570,County: COLONIAL HEIGHTS -> COLONIAL HEIGHTS CITY,DutyStations
+changed,510000670,County: HOPEWELL -> HOPEWELL CITY,DutyStations
+changed,510000730,County: PETERSBURG -> PETERSBURG CITY,DutyStations
+changed,510000660,County: HARRISONBURG -> HARRISONBURG CITY,DutyStations
+changed,510000680,County: LYNCHBURG -> LYNCHBURG CITY,DutyStations
+changed,510000750,County: RADFORD -> RADFORD CITY,DutyStations
+changed,510000770,County: ROANOKE -> ROANOKE CITY,DutyStations
+changed,510000800,County: SUFFOLK -> SUFFOLK CITY,DutyStations
+changed,510000830,County: WILLIAMSBURG -> WILLIAMSBURG CITY,DutyStations
+changed,510000530,County: BUENA VISTA -> BUENA VISTA CITY,DutyStations
+changed,510000550,County: CHESAPEAKE -> CHESAPEAKE CITY,DutyStations
+changed,510000650,County: HAMPTON -> HAMPTON CITY,DutyStations
+changed,510000790,County: STAUNTON -> STAUNTON CITY,DutyStations
+changed,510000540,County: CHARLOTTESVILLE -> CHARLOTTESVILLE CITY,DutyStations
+changed,510000710,County: NORFOLK -> NORFOLK CITY,DutyStations
+changed,510000640,County: GALAX -> GALAX CITY,DutyStations
+changed,510000700,County: NEWPORT NEWS -> NEWPORT NEWS CITY,DutyStations
+changed,510000580,County: COVINGTON -> COVINGTON CITY,DutyStations
+changed,510000740,County: PORTSMOUTH -> PORTSMOUTH CITY,DutyStations
+changed,510000775,County: SALEM -> SALEM CITY,DutyStations
+changed,510000810,County: VIRGINIA BEACH -> VIRGINIA BEACH CITY,DutyStations
+changed,510000520,County: BRISTOL -> BRISTOL CITY,DutyStations
+changed,510000590,County: DANVILLE -> DANVILLE CITY,DutyStations
+changed,510000620,County: FRANKLIN -> FRANKLIN CITY,DutyStations
+changed,510000595,County: EMPORIA -> EMPORIA CITY,DutyStations
+changed,510000690,County: MARTINSVILLE -> MARTINSVILLE CITY,DutyStations
+changed,510000735,County: POQUOSON -> POQUOSON CITY,DutyStations
+changed,510000820,County: WAYNESBORO -> WAYNESBORO CITY,DutyStations
+changed,510000678,County: LEXINGTON -> LEXINGTON CITY,DutyStations
+changed,510000720,County: NORTON -> NORTON CITY,DutyStations
+changed,510300520,County: BRISTOL -> BRISTOL CITY,DutyStations
+changed,510370530,County: BUENA VISTA -> BUENA VISTA CITY,DutyStations
+changed,510440540,County: CHARLOTTESVILLE -> CHARLOTTESVILLE CITY,DutyStations
+changed,510468550,County: CHESAPEAKE -> CHESAPEAKE CITY,DutyStations
+changed,510620570,County: COLONIAL HEIGHTS -> COLONIAL HEIGHTS CITY,DutyStations
+changed,510660580,County: COVINGTON -> COVINGTON CITY,DutyStations
+changed,510702810,County: VIRGINIA BEACH -> VIRGINIA BEACH CITY,DutyStations
+changed,510720590,County: DANVILLE -> DANVILLE CITY,DutyStations
+changed,510870595,County: EMPORIA -> EMPORIA CITY,DutyStations
+changed,510900600,County: FAIRFAX -> FAIRFAX CITY,DutyStations
+changed,510930610,County: FALLS CHURCH -> FALLS CHURCH CITY,DutyStations
+changed,511004700,County: NEWPORT NEWS -> NEWPORT NEWS CITY,DutyStations
+changed,511016650,County: HAMPTON -> HAMPTON CITY,DutyStations
+changed,511010620,County: FRANKLIN -> FRANKLIN CITY,DutyStations
+changed,511020630,County: FREDERICKSBURG -> FREDERICKSBURG CITY,DutyStations
+changed,511009810,County: VIRGINIA BEACH -> VIRGINIA BEACH CITY,DutyStations
+changed,511050640,County: GALAX -> GALAX CITY,DutyStations
+changed,511180650,County: HAMPTON -> HAMPTON CITY,DutyStations
+changed,511190660,County: HARRISONBURG -> HARRISONBURG CITY,DutyStations
+changed,511290670,County: HOPEWELL -> HOPEWELL CITY,DutyStations
+changed,511404650,County: HAMPTON -> HAMPTON CITY,DutyStations
+changed,511450678,County: LEXINGTON -> LEXINGTON CITY,DutyStations
+changed,511466810,County: VIRGINIA BEACH -> VIRGINIA BEACH CITY,DutyStations
+changed,511490680,County: LYNCHBURG -> LYNCHBURG CITY,DutyStations
+changed,511550683,County: MANASSAS -> MANASSAS CITY,DutyStations
+changed,511549685,County: MANASSAS PARK -> MANASSAS PARK CITY,DutyStations
+changed,511570690,County: MARTINSVILLE -> MARTINSVILLE CITY,DutyStations
+changed,511627810,County: VIRGINIA BEACH -> VIRGINIA BEACH CITY,DutyStations
+changed,511686710,County: NORFOLK -> NORFOLK CITY,DutyStations
+changed,511687710,County: NORFOLK -> NORFOLK CITY,DutyStations
+changed,511708740,County: PORTSMOUTH -> PORTSMOUTH CITY,DutyStations
+changed,511707740,County: PORTSMOUTH -> PORTSMOUTH CITY,DutyStations
+changed,510469550,County: CHESAPEAKE -> CHESAPEAKE CITY,DutyStations
+changed,511701800,County: SUFFOLK -> SUFFOLK CITY,DutyStations
+changed,511720700,County: NEWPORT NEWS -> NEWPORT NEWS CITY,DutyStations
+changed,511760710,County: NORFOLK -> NORFOLK CITY,DutyStations
+changed,511810720,County: NORTON -> NORTON CITY,DutyStations
+changed,511822810,County: VIRGINIA BEACH -> VIRGINIA BEACH CITY,DutyStations
+changed,511910730,County: PETERSBURG -> PETERSBURG CITY,DutyStations
+changed,511946735,County: POQUOSON -> POQUOSON CITY,DutyStations
+changed,511970740,County: PORTSMOUTH -> PORTSMOUTH CITY,DutyStations
+changed,512020750,County: RADFORD -> RADFORD CITY,DutyStations
+changed,512060760,County: RICHMOND -> RICHMOND CITY,DutyStations
+changed,512100770,County: ROANOKE -> ROANOKE CITY,DutyStations
+changed,512170775,County: SALEM -> SALEM CITY,DutyStations
+changed,512330790,County: STAUNTON -> STAUNTON CITY,DutyStations
+changed,512390800,County: SUFFOLK -> SUFFOLK CITY,DutyStations
+changed,512540810,County: VIRGINIA BEACH -> VIRGINIA BEACH CITY,DutyStations
+changed,512610820,County: WAYNESBORO -> WAYNESBORO CITY,DutyStations
+changed,512630830,County: WILLIAMSBURG -> WILLIAMSBURG CITY,DutyStations
+changed,512640840,County: WINCHESTER -> WINCHESTER CITY,DutyStations
+added,2731|TR40,,POI
+added,2731|TR91,,POI
+added,2731|TRAD,,POI
+added,2731|TRTG,,POI
+added,2743|TR91,,POI
+added,9823|AFNF,,POI
+changed,2743|TRAB,Personnel Office Name: DEPARTMENT OF THE TREASURY -> DEPARTMENT OF TREASURY,POI
+changed,3466|DJ07,Agency Subelement Name: BUREAU OF JUSTICE GRANTS -> OFFICE OF JUSTICE PROGRAMS,POI
+changed,5175|AG11,City: PETERSBURG -> NO DATA REPORTED; State/Country: ALASKA -> NO DATA REPORTED,POI
+new_overlap,1109,new per-code overlapping window(s) [occupation]; resolve in overlap_resolutions.csv,occupation

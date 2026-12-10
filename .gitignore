@@ -225,3 +225,6 @@ tests/
 
 # Claude Code session worktrees and settings
 .claude/
+
+# --- doc_checks: Scripts that confirm the figures the public documents take from the data. ---
+doc_checks/
