@@ -1,8 +1,13 @@
 # Author: Mark Richardson and Claude Code
-# Purpose: Verify the SI claims in the User Guide, Coverage: Personnel Actions.
+# Purpose: Verify the SI claims in the User Guide, Coverage: Personnel Actions,
+#   and in the aggregates codebook, Separations Before 2005.
 #   (1) SL in FWD, less FedScope's deaths (SK) and other separations (SL),
 #       equals FedScope's SI count in every quarter from 2014 Q4 to 2017 Q2.
 #   (2) In 2015 FedScope reports 10,414 SI separations and the FOIA data 1,086.
+#   (3) From 2005 to 2015 the FOIA data are missing 3 to 5 percent of all FWD
+#       separations each year and 4 to 8 percent of NSFTP separations.
+#   (4) Over those years they are missing 10 percent at HS, 7 at VA, 1 at AG
+#       and 1 at IN.
 #   Run from the repository root. fs_sep_hive holds FedScope's downloadable
 #   files and is not in the repository.
 
@@ -60,3 +65,56 @@ foia_si <- open_dataset("buzz_feed/bz_sep_hive_raw", unify_schemas = TRUE) |>
   filter(year == 2015, sep_code == "SI") |>
   nrow()
 stopifnot(sum(check$fedscope_si[check$year == 2015]) == 10414, foia_si == 1086)
+
+# Permanent appointment types, as in nsftp_appt_codes
+# (11_harmonize_labels.R). The raw FOIA hive has no FWOC NSFTP indicator.
+perm <- c("10", "15", "30", "32", "34", "35", "36", "38", "50", "55", "67")
+
+# All separations, 2005 to 2015, by year, agency and NSFTP status
+fwd_all <- open_dataset("sep_hive", unify_schemas = TRUE) |>
+  filter(year >= 2005, year <= 2015) |>
+  mutate(
+    agency = substr(agency_subelement_code, 1, 2),
+    nsftp = work_schedule_code == "F" & appointment_type_code %in% perm
+  ) |>
+  count(year, agency, nsftp) |>
+  collect() |>
+  mutate(source = "fwd")
+
+foia_all <- open_dataset("buzz_feed/bz_sep_hive_raw", unify_schemas = TRUE) |>
+  filter(year >= 2005, year <= 2015) |>
+  mutate(
+    agency = substr(subagency_code, 1, 2),
+    nsftp = work_sched_code == "F" & appt_type_code %in% perm
+  ) |>
+  count(year, agency, nsftp) |>
+  collect() |>
+  mutate(source = "foia")
+
+both <- bind_rows(fwd_all, foia_all) |>
+  mutate(nsftp = coalesce(nsftp, FALSE))
+
+# Percent of FWD separations missing from the FOIA data, by year
+by_year <- both |>
+  group_by(year) |>
+  summarize(
+    all = 100 * (1 - sum(n[source == "foia"]) / sum(n[source == "fwd"])),
+    nsftp = 100 * (1 - sum(n[source == "foia" & nsftp]) /
+      sum(n[source == "fwd" & nsftp]))
+  )
+print(by_year)
+stopifnot(
+  round(range(by_year$all)) == c(3, 5),
+  round(range(by_year$nsftp)) == c(4, 8)
+)
+
+# The same percent by agency, all years together
+by_agency <- both |>
+  filter(agency %in% c("AG", "HS", "IN", "VA")) |>
+  group_by(agency) |>
+  summarize(
+    all = 100 * (1 - sum(n[source == "foia"]) / sum(n[source == "fwd"]))
+  ) |>
+  arrange(agency)
+print(by_agency)
+stopifnot(round(by_agency$all) == c(1, 10, 1, 7))

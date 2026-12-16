@@ -13,4 +13,4 @@ Quarterly counts of separation type SI, Termination or Removal (Discipline/Perfo
 
 They support the statement in the User Guide, Coverage: Personnel Actions, that the FOIA data are missing most SI separations. The comparison count is SL in the FWD data minus SK and SL in FedScope's downloadable files. As compared on December 16, 2026, with FWD data through October 2026, the two are equal in all 11 quarters from October 2014 through June 2017. Over the 30 quarters through March 2022 they total 81,399 (FedScope) and 81,335 (FWD), and no quarter differs by more than 5 percent.
 
-`check_si.R` verifies the 11 quarters and the 2015 totals. It also reads FedScope's downloadable files, which are not in the repository.
+`check_si.R` verifies the 11 quarters, the 2015 totals, and the shares of separations missing from the FOIA data by year, NSFTP status and agency. It also reads FedScope's downloadable files, which are not in the repository.
