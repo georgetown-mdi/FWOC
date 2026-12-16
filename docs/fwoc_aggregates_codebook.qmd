@@ -22,7 +22,7 @@ editor:
 
 This codebook documents the agency-level counts published alongside the Federal Workforce OpenCommons (FWOC) individual-level data. The tables are per-period counts built from the FWOC employment, accessions and separations data.
 
-**Files** lists each CSV file, source data, and the level of aggregation. **Periods** and **Agencies and Subagencies** explain the time grain and how agency and subagency code-name pairs behave over time. **Indicator Columns** and **Count Columns** define every other column. **Unknown Codes** explains how a missing or unreported code in the source data affects the counts. **Using the Tables** covers ratios, joins between tables and the overlap among appointee categories. Variable definitions for the individual-level data, including every code referred to here, are in the [FWOC Codebook](https://drive.google.com/file/d/1zw0yHus6E5ECK23D1LxrRe8lzxjdAPuA/view?usp=drive_link). The scripts that build the tables are in the [FWOC GitHub repository](https://github.com/georgetown-mdi/FWOC) under `aggregate/r2/`.
+**Files** lists each CSV file, source data, and the level of aggregation. **Periods** and **Agencies and Subagencies** explain the time grain and how agency and subagency code-name pairs behave over time. **Indicator Columns** and **Count Columns** define every other column. **Unknown Codes** explains how a missing or unreported code in the source data affects the counts. **Separations Before 2005** describes a known undercount in the separations files. **Using the Tables** covers ratios, joins between tables and the overlap among appointee categories. Variable definitions for the individual-level data, including every code referred to here, are in the [FWOC Codebook](https://drive.google.com/file/d/1zw0yHus6E5ECK23D1LxrRe8lzxjdAPuA/view?usp=drive_link). The scripts that build the tables are in the [FWOC GitHub repository](https://github.com/georgetown-mdi/FWOC) under `aggregate/r2/`.
 
 All files are plain CSV with a header row. An empty cell is a missing value. Empty cells occur only in code, label and indicator columns, never in a count. The **Agencies and Subagencies** section explains when they occur.
 
@@ -108,8 +108,6 @@ The politicization files cover the executive branch only and carry just `eop` an
 
 Every count is an integer number of records in the period. In the employment files a record is an employee in the snapshot. In the accessions and separations files a record is a personnel action.
 
-The separation counts include every type of separation, and they are not fully comparable across 2005, when the source changes from the FOIA data to the FWD data. The FOIA data are missing most removals for discipline or performance. From 2005 through 2015, years both sources cover, the missing records equal 3 to 5 percent of all separations in the FWD data. Counts before 2005 are probably understated by a similar share. See Coverage: Personnel Actions in the FWOC User Guide.
-
 A record is not always a distinct person. The employee identifier in the FOIA data, `pseudo_id`, shows that a small share of employment records duplicate another record with the same identifier and the same as-of date, 0.17 percent of observations over the years the identifier is available. Those records are counted twice in `n_all` and in any subset they fall into. The FWD data carry no identifier, so the share cannot be measured there. See the `pseudo_id` entry in the FWOC Codebook.
 
 | Column | Files | Definition |
@@ -147,6 +145,28 @@ For `n_nsftp`, two conditions must both hold, a full-time schedule and a permane
 For `n_app_all`, satisfying either of the two conditions is sufficient. A record counts as an appointee when its reported appointment type is 34, 44 or 55 or its reported pay plan is EX or IG, even if the other code is unknown.
 
 The practical consequence is that a subset count can be smaller than it would be with complete data, and the subsets need not sum to `n_all`. This matters most for `n_nsftp` before 1986. OPM did not report an appointment type for about 14 percent of employment records from 1973 to 1981 and for a declining share through 1985, and those records are excluded from `n_nsftp` even where their work schedule is full-time.
+
+# Separations Before 2005
+
+The separations files count every type of separation, but the counts before 2005 are missing most separations of one type, Termination or Removal (Discipline/Performance), which OPM codes as SI. The counts come from the FOIA data before 2005 and from the FWD data from 2005. The FOIA data are missing most SI separations. The FWD data include them.
+
+Both sources cover 2005 through 2015, so the size of the undercount can be measured in those years.
+
+| Column | Share of FWD separations missing from the FOIA data, by year |
+|---|---|
+| `n_all` | 3 to 5 percent |
+| `n_nsftp` | 4 to 8 percent |
+
+The share is larger for `n_nsftp` because the missing records are mostly of permanent employees. It also differs by agency. Over 2005 through 2015 it is 10 percent of all separations at the Department of Homeland Security and 7 percent at the Department of Veterans Affairs, but about 1 percent at the Departments of Agriculture and the Interior.
+
+The missing records can be identified as SI because FedScope, OPM's former public data website, reported SI separations separately. Its tables, as exported on October 10, 2022, show 10,414 SI separations in 2015, when the FOIA data contain 1,086. The FedScope count equals the number implied by the FWD data in every quarter from October 2014 through June 2017.
+
+The undercount cannot be measured before 2005, when the FOIA data are the only source, but it is probably similar. For analyses that cross 2005:
+
+- The total separation rate is broadly comparable over time, with rates before 2005 probably understated by a small amount. Part of the increase in separations from 2004 to 2005 comes from the change in source.
+- Comparisons for a single agency or subagency, and comparisons that use `n_nsftp`, need more caution.
+
+The accessions files are not affected. The separations files do not report counts by type. See Coverage: Personnel Actions in the FWOC User Guide for the separation categories and how they changed in 2005.
 
 # Using the Tables
 
