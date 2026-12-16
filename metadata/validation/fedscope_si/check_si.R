@@ -74,13 +74,14 @@ perm <- c("10", "15", "30", "32", "34", "35", "36", "38", "50", "55", "67")
 fwd_all <- open_dataset("sep_hive", unify_schemas = TRUE) |>
   filter(year >= 2005, year <= 2015) |>
   mutate(
-    agency = substr(agency_subelement_code, 1, 2),
     nsftp = work_schedule_code == "F" & appointment_type_code %in% perm
   ) |>
-  count(year, agency, nsftp) |>
+  count(year, agency = agency_code, nsftp) |>
   collect() |>
   mutate(source = "fwd")
 
+# The FOIA agency_code is blank before July 2014, so take the agency from the
+# first two characters of the subagency code.
 foia_all <- open_dataset("buzz_feed/bz_sep_hive_raw", unify_schemas = TRUE) |>
   filter(year >= 2005, year <= 2015) |>
   mutate(
