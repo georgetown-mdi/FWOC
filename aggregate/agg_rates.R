@@ -115,11 +115,24 @@ acc_a <- acc |>
 # Separations
 sep_a <- sep |>
   prep() |>
-  # SI (Termination or Removal - Discipline/Performance) is published in the BZ
-  # era only; FWD does not carry it. Dropped in both eras so the separation
-  # series is consistent across the boundary rather than losing a category at
-  # 2005.
-  filter(separation_category_code != "SI") |>
+  # FWD reports SF (disability retirement) inside SG, and SI (discipline or
+  # performance removal) and SK (death) inside SL. Recode the BZ rows to match,
+  # so no category ends at 2005. SG is then comparable across 2005. SL is not,
+  # and the total steps up slightly, because BZ lacks most SI records and FWD
+  # does not. See Coverage: Personnel Actions in the User Guide. The monthly
+  # table starts in 2011 and is all FWD, so it needs no recode.
+  mutate(
+    separation_category = case_when(
+      separation_category_code == "SF" ~ "Retirement - Other",
+      separation_category_code %in% c("SI", "SK") ~ "Other Separation",
+      TRUE ~ separation_category
+    ),
+    separation_category_code = case_when(
+      separation_category_code == "SF" ~ "SG",
+      separation_category_code %in% c("SI", "SK") ~ "SL",
+      TRUE ~ separation_category_code
+    )
+  ) |>
   filter(year <= yr_cutoff) |>
   count(year, !!!syms(grp),
         separation_category_code, separation_category,
@@ -196,11 +209,6 @@ acc_m <- acc |>
 # Separations
 sep_m <- sep |>
   prep() |>
-  # SI (Termination or Removal - Discipline/Performance) is published in the BZ
-  # era only; FWD does not carry it. Dropped in both eras so the separation
-  # series is consistent across the boundary rather than losing a category at
-  # 2005.
-  filter(separation_category_code != "SI") |>
   filter(year > 2011L | (year == 2011L & month >= 7L)) |>
   count(year, month, !!!syms(grp),
         separation_category_code, separation_category,

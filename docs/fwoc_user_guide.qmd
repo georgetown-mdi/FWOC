@@ -48,6 +48,8 @@ This User Guide provides information for using the [Federal Workforce OpenCommon
 
 - Accessions and separations are filed by the month the action took effect, not the month OPM released it. OPM publishes each month's data on schedule and adds delayed submissions in later releases, and FWOC moves each late action to its effective month at the next rebuild. Counts for the most recent months are therefore incomplete and will rise in later versions of the data. Analyses of recent hiring or separations should allow for this, and counts taken from different versions of FWOC should not be compared without noting the version date. Data before 2005 are from a FOIA release and, therefore, do not change when the FWOC data are updated.
 
+- Separations are not fully comparable across 2005, when the source changes from the FOIA data to the FWD data. The FOIA data are missing most removals for discipline or performance, and the FWD data include them in the category Other Separation. The total separation rate is broadly comparable across 2005, but it is probably understated by a small amount before 2005. The category Other Separation is not comparable. Three separation categories also end in December 2004 because OPM merged them into others. See **Coverage: Personnel Actions** below before comparing separations across 2005.
+
 - Information on file formats, data subsets, and suggested software packages to work with the data can be found on the [FWOC Download Data page](https://opencommons.mdi.georgetown.edu/fwoc/download-page).  
 
 # Data Types and Sources
@@ -238,7 +240,35 @@ In addition to excluding certain executive branch agencies, the data also exclud
 
 ## Coverage: Personnel Actions
 
-Personnel actions refer to accessions and separations in the dynamic data. The SI separation code denotes "Termination or Removal (Discipline/Performance)". This type of separation is omitted from the FWD data. It is present in the FOIA data from 1988, when separation types were first distinguished, through 2004, and absent from 2005 on.
+Personnel actions refer to accessions and separations in the dynamic data. Both are classified by type beginning in 1988.
+
+**Accessions.** The accession categories are the same in the FOIA data and the FWD data, and the counts from the two sources agree closely in the years both cover.
+
+**Separation categories.** OPM's documentation for its April 2024-March 2025 Separations dataset reports that three separation categories are now included in two others. The FWD data apply this change to every year from 2005.
+
+| Category in the FOIA data | Category in the FWD data |
+|---|---|
+| SF: Retirement - Disability | SG: Retirement - Other |
+| SI: Termination or Removal (Discipline/Performance) | SL: Other Separation |
+| SK: Death | SL: Other Separation |
+
+FWOC keeps the codes as each source reports them, so SF, SI and SK end in December 2004. To compare categories across 2005, recode SF to SG, and recode SI and SK to SL. The recoding makes SG comparable. It does not make SL comparable, for the reason given next.
+
+**Removals missing from the FOIA data.** The FOIA release also covers 2005 to August 2016, although FWOC uses the FWD data for those years. Comparing the two sources from 2005 through 2015 shows that the FOIA data are missing most SI separations.
+
+- The FWD data contain about 7,900 to 9,800 more SL separations per year than the FOIA data contain in SI, SK and SL together. The difference is 3 to 5 percent of all FWD separations.
+- The other categories agree closely, so the difference is not a reallocation among categories.
+- OPM's earlier public data, FedScope, contain no SI separations. Subtracting FedScope's deaths and other separations from SL in the FWD data implies about 9,600 to 12,200 SI separations per year. The FOIA data contain 26 percent of that number in 2005 and 10 percent in 2015.
+- Delayed submissions do not explain the difference. It is present in every month from January 2005, and it is confined almost entirely to one category.
+
+The FOIA data contain most SI separations of employees on nonpermanent excepted service appointments but few of those on permanent appointments. We do not know why the records are missing. We also cannot measure how many are missing before 2005, when the FOIA data are the only source, but the number of SI separations in the FOIA data is similar in the years just before and after 2005.
+
+**Using separations across 2005.**
+
+- The total separation rate is broadly comparable. From 2005 through 2015 the annual rate, excluding mass transfers, is 0.4 to 0.6 separations per 100 employees higher in the FWD data than in the FOIA data, which is smaller than or similar to the usual change from one year to the next. Rates before 2005 are probably understated by a similar amount. Part of the increase from 2004 to 2005 comes from the change in source.
+- SL is not comparable, even after recoding.
+- The number of SI separations before 2005 should not be read as the number of employees removed for discipline or performance.
+- Comparisons across 2005 for a single agency or appointment type need more caution, because the missing records are not spread evenly.
 
 ## Coverage: Executive Office of the President
 

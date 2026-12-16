@@ -108,6 +108,8 @@ The politicization files cover the executive branch only and carry just `eop` an
 
 Every count is an integer number of records in the period. In the employment files a record is an employee in the snapshot. In the accessions and separations files a record is a personnel action.
 
+The separation counts include every type of separation, and they are not fully comparable across 2005, when the source changes from the FOIA data to the FWD data. The FOIA data are missing most removals for discipline or performance. From 2005 through 2015, years both sources cover, the missing records equal 3 to 5 percent of all separations in the FWD data. Counts before 2005 are probably understated by a similar share. See Coverage: Personnel Actions in the FWOC User Guide.
+
 A record is not always a distinct person. The employee identifier in the FOIA data, `pseudo_id`, shows that a small share of employment records duplicate another record with the same identifier and the same as-of date, 0.17 percent of observations over the years the identifier is available. Those records are counted twice in `n_all` and in any subset they fall into. The FWD data carry no identifier, so the share cannot be measured there. See the `pseudo_id` entry in the FWOC Codebook.
 
 | Column | Files | Definition |
