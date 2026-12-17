@@ -24,7 +24,7 @@ This codebook documents the agency-level counts published alongside the Federal 
 
 **Files** lists each CSV file, source data, and the level of aggregation. **Periods** and **Agencies and Subagencies** explain the time grain and how agency and subagency code-name pairs behave over time. **Indicator Columns** and **Count Columns** define every other column. **Unknown Codes** explains how a missing or unreported code in the source data affects the counts. **Separations Before 2005** describes a known undercount in the separations files. **Using the Tables** covers ratios, joins between tables and the overlap among appointee categories. Variable definitions for the individual-level data, including every code referred to here, are in the [FWOC Codebook](https://drive.google.com/file/d/1zw0yHus6E5ECK23D1LxrRe8lzxjdAPuA/view?usp=drive_link). The scripts that build the tables are in the [FWOC GitHub repository](https://github.com/georgetown-mdi/FWOC) under `aggregate/r2/`.
 
-All files are plain CSV with a header row. An empty cell is a missing value. Empty cells occur only in code, label and indicator columns, never in a count. The **Agencies and Subagencies** section explains when they occur.
+All files are plain CSV with a header row. An empty cell is a missing value. Empty cells occur in code, label and indicator columns, as the **Agencies and Subagencies** section explains. Counts are never empty, except `n_all_comparable` and `n_nsftp_comparable` before 1988, when OPM did not report the type of separation.
 
 # Files
 
@@ -114,8 +114,10 @@ A record is not always a distinct person. The employee identifier in the FOIA da
 |---|---|---|
 | `n_all` | counts | Every record in the period |
 | `n_nsftp` | counts | Records with `nsftp_indicator_fwoc` of 1: a full-time work schedule and a permanent appointment type |
+| `n_all_comparable` | separations counts | Records in `n_all` other than separation types SI, SK and SL, for comparisons across 2005. Not a count of all separations. Empty before 1988. See Separations Before 2005 |
+| `n_nsftp_comparable` | separations counts | Records in `n_nsftp` other than separation types SI, SK and SL, for comparisons across 2005. Empty before 1988 |
 
-: Headcount columns {#tbl-counts tbl-colwidths="[16,12,72]"}
+: Headcount columns {#tbl-counts tbl-colwidths="[24,16,60]"}
 
 | Column | Files | Definition |
 |---|---|---|
@@ -148,9 +150,13 @@ The practical consequence is that a subset count can be smaller than it would be
 
 # Separations Before 2005
 
-The separations files count every type of separation, but the counts before 2005 are missing most separations of one type, Termination or Removal (Discipline/Performance), which OPM codes as SI. The counts come from the FOIA data before 2005 and from the FWD data from 2005. The FOIA data are missing most SI separations. The FWD data include them.
+The separations files count every type of separation. The counts come from the FOIA data before 2005 and from the FWD data from 2005. The FOIA data under-report SI = Termination or Removal (Discipline/Performance). Counts before 2005 are therefore probably too low.
 
-Both sources cover 2005 through 2015, so the size of the undercount can be measured in those years.
+**How we know the missing separations are SI.** The FOIA release also covers 2005 to August 2016, although FWOC uses the FWD data for those years, so the two sources can be compared. The FWD data do not report SI separately. OPM merged SI and SK (i.e., deaths) into an existing category, SL (i.e., other separations), and the FWD data apply this change to every year from 2005. The merged SL in the FWD data is larger than SL, SK and SI together in the FOIA data.
+
+FedScope, OPM's former public data website, reported SI separations in its online tables. The tables, as exported on October 10, 2022, show 10,414 SI separations in 2015, when the FOIA data contain 1,086. The number of SI separations in the FWD data can be implied by taking merged SL and subtracting the SK and SL FedScope reported before the merge. The exported SI counts are equal to the derived SI counts in every quarter from October 2014 through June 2017. This equivalence confirms that the FWD data include the SI separations, and that the discrepancy between the two sources is almost entirely due to under-reporting of SI in the FOIA data. The exported tables begin in October 2014, so the figures below for earlier years rest on the comparison of the FWD and FOIA data alone. The exported tables are in the FWOC GitHub repository under `metadata/validation/fedscope_si/`.
+
+**Size of the undercount.** From 2005 through 2015, the FWD data contain about 7,900 to 9,800 more separations per year in these categories than the FOIA data. The table gives the difference in all separations as a share of the FWD count.
 
 | Column | Share of FWD separations missing from the FOIA data, by year |
 |---|---|
@@ -159,14 +165,16 @@ Both sources cover 2005 through 2015, so the size of the undercount can be measu
 
 The share is larger for `n_nsftp` because the missing records are mostly of permanent employees. It also differs by agency. Over 2005 through 2015 it is 10 percent of all separations at the Department of Homeland Security and 7 percent at the Department of Veterans Affairs, but about 1 percent at the Departments of Agriculture and the Interior.
 
-The missing records can be identified as SI because FedScope, OPM's former public data website, reported SI separations separately. Its tables, as exported on October 10, 2022, show 10,414 SI separations in 2015, when the FOIA data contain 1,086. The FedScope count equals the number implied by the FWD data in every quarter from October 2014 through June 2017.
+We do not know why the records are missing. We also cannot measure how many are missing before 2005, when the FOIA data are our only source of separations. The number of SI separations in the FOIA data is similar in the years just before and after 2005, which suggests that the under-reporting before 2005 is similar.
 
-The undercount cannot be measured before 2005, when the FOIA data are the only source, but it is probably similar. For analyses that cross 2005:
+**Using the separations files across 2005.**
 
-- The total separation rate is broadly comparable over time, with rates before 2005 probably understated by a small amount. Part of the increase in separations from 2004 to 2005 comes from the change in source.
-- Comparisons for a single agency or subagency, and comparisons that use `n_nsftp`, need more caution.
+- The total separation rate is broadly comparable. From 2005 through 2015 the annual rate, excluding mass transfers, is 0.4 to 0.6 separations per 100 employees higher in the FWD data than in the FOIA data, which is smaller than or similar to the usual change from one year to the next. Rates before 2005 are probably understated by a similar amount. Part of the increase from 2004 to 2005 comes from the change in source.
+- Comparisons for a single agency or subagency, and comparisons that use `n_nsftp`, need more caution, because the missing records are not spread evenly.
+- Use `n_all_comparable` or `n_nsftp_comparable` for a series without this break, beginning in 1988. These columns exclude SI, SK and SL in all years, so they also leave out deaths and other separations. From 2005 through 2015 the counts of the remaining types in the FOIA data and the FWD data differ by no more than 1 percent in any year.
+- The files do not report counts for individual separation types. Those are in the individual-level data. See Coverage: Personnel Actions in the FWOC User Guide for the separation categories and how they changed in 2005.
 
-The accessions files are not affected. The separations files do not report counts by type. See Coverage: Personnel Actions in the FWOC User Guide for the separation categories and how they changed in 2005.
+The accessions files are not affected.
 
 # Using the Tables
 

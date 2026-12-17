@@ -265,7 +265,7 @@ From 2005 through 2015, the FWD data contain about 7,900 to 9,800 more SL separa
 **Using separations across 2005.**
 
 - The total separation rate is broadly comparable. From 2005 through 2015 the annual rate, excluding mass transfers, is 0.4 to 0.6 separations per 100 employees higher in the FWD data than in the FOIA data, which is smaller than or similar to the usual change from one year to the next. Rates before 2005 are probably understated by a similar amount. Part of the increase from 2004 to 2005 comes from the change in source.
-- SL is not comparable, even after recoding.
+- SL is not comparable, even after recoding. Users who need a series without this break can build one, beginning in 1988, by excluding SI, SK and SL in all years. The series then also leaves out deaths and other separations.
 - The number of SI separations before 2005 should not be read as the number of employees removed for discipline or performance.
 - Comparisons across 2005 for a single agency or appointment type need more caution, because the missing records are not spread evenly. From 2005 through 2015 the FOIA data are missing 3 to 5 percent of all separations each year, but 4 to 8 percent of separations of non-seasonal full-time permanent employees. Over the same period they are missing 10 percent of separations at the Department of Homeland Security and 7 percent at the Department of Veterans Affairs, but about 1 percent at the Departments of Agriculture and the Interior.
 

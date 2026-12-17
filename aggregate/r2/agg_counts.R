@@ -3,7 +3,9 @@
 #          levels (government, agency, subagency), published to the R2 bucket
 #          as CSV under export/aggregates/. Each row carries two counts: every
 #          record in the period (n_all) and the non-seasonal full-time
-#          permanent subset (n_nsftp).
+#          permanent subset (n_nsftp). The separations files carry both counts
+#          again without separation types SI, SK and SL (n_all_comparable and
+#          n_nsftp_comparable), a series without the break at 2005.
 #
 #          These are NOT the dashboard aggregates in aggregate/agg_*.R. Those
 #          scope the universe through prep() and shift the emp denominators to
@@ -51,6 +53,33 @@ sep <- open_dataset("sep_hive",
   partitioning = c("year", "month"),
   unify_schemas = TRUE
 )
+
+# Stop on a missing or new separation code. Either would fall through to 1 in
+# not_sl below and be counted as comparable without anyone deciding that.
+known_codes <- c(
+  "S", "SA", "SB", "SC", "SD", "SE", "SF", "SG", "SH", "SI", "SJ", "SK", "SL"
+)
+n_unknown <- sep |>
+  filter(is.na(separation_category_code) |
+    !(separation_category_code %in% known_codes)) |>
+  nrow()
+if (n_unknown > 0L) {
+  stop(
+    n_unknown, " separations have a missing or new separation code. ",
+    "Decide whether they belong in n_all_comparable before building."
+  )
+}
+
+# not_sl: 1 when a separation is not SI, SK or SL, 0 when it is. FWD reports all
+# three as SL, and the FOIA data lack most SI records, so dropping the three in
+# every year removes the break at 2005. NULL before 1988, when the only code is
+# S and the types are unknown.
+sep <- sep |>
+  mutate(not_sl = case_when(
+    separation_category_code == "S" ~ NA_integer_,
+    separation_category_code %in% c("SI", "SK", "SL") ~ 0L,
+    TRUE ~ 1L
+  ))
 
 # Period keys. emp is a snapshot, so date is the as-of day (BZ Q4 is 12-13).
 # acc/sep have mixed day/month grain across the eras, so year/month is their
@@ -100,12 +129,17 @@ dd08_in_dd <- function(ds) {
 #   period  the period key columns
 #   unit    the unit key columns (empty for government-wide)
 #   attrs   descriptor columns grouped alongside unit; must not split a row
+#   comparable  TRUE adds the two counts without SI, SK and SL (sep only)
 # The group_by/summarize runs in Arrow and only the aggregate is collected.
-count_level <- function(ds, period, unit, attrs) {
+count_level <- function(ds, period, unit, attrs, comparable) {
+  # emp and acc have no separation type. Give them a placeholder so one
+  # summarize() serves all three hives. Its counts are dropped below.
+  if (!comparable) ds <- ds |> mutate(not_sl = NA_integer_)
+
   out <- ds |>
     group_by(!!!syms(c(period, unit, attrs))) |>
     summarize(
-      n_all   = n(),
+      n_all = n(),
       # nsftp_indicator_fwoc (11_harmonize_labels.R) needs two conditions: a
       # full-time schedule (F) and a permanent appointment type. 1 when both
       # hold, 0 when either fails even if the other code is unknown, NULL when
@@ -113,9 +147,16 @@ count_level <- function(ds, period, unit, attrs) {
       # unknown. na.rm so a NULL row counts in n_all but not in n_nsftp, the
       # same as a 0 row.
       n_nsftp = sum(nsftp_indicator_fwoc == 1L, na.rm = TRUE),
+      # No na.rm: an unknown type makes the count NULL, so the years before
+      # 1988 are empty rather than 0. coalesce() keeps an unknown NSFTP status
+      # from doing the same.
+      n_all_comparable = sum(not_sl),
+      n_nsftp_comparable = sum(not_sl * coalesce(nsftp_indicator_fwoc, 0L)),
       .groups = "drop"
     ) |>
     collect()
+
+  if (!comparable) out <- out |> select(-n_all_comparable, -n_nsftp_comparable)
 
   # One row per (period, unit). A duplicate means an attr varies within a
   # unit-period, and the published file would double-count on a naive sum.
@@ -128,7 +169,7 @@ count_level <- function(ds, period, unit, attrs) {
   }
 
   out |>
-    mutate(across(c(n_all, n_nsftp), as.integer)) |>
+    mutate(across(starts_with("n_"), as.integer)) |>
     arrange(!!!syms(c(unit, period)))
 }
 
@@ -143,16 +184,23 @@ hives <- list(
 for (nm in names(hives)) {
   ds <- hives[[nm]]$ds
   period <- hives[[nm]]$period
+  comparable <- nm == "sep"
 
   # Government-wide is the executive branch. The agency and subagency files
   # keep every branch and carry exec_branch for the user to filter on.
   gov <- count_level(
     ds |> filter(exec_branch == 1L),
     period, unit_gov,
-    attrs = character(0)
+    attrs = character(0), comparable = comparable
   )
-  agency <- count_level(dd08_in_dd(ds), period, unit_agency, attrs = indicators)
-  subagency <- count_level(ds, period, unit_subagency, attrs = indicators)
+  agency <- count_level(
+    dd08_in_dd(ds), period, unit_agency,
+    attrs = indicators, comparable = comparable
+  )
+  subagency <- count_level(
+    ds, period, unit_subagency,
+    attrs = indicators, comparable = comparable
+  )
 
   # na = "" so a missing label is an empty cell, never the string "NA" (a real
   # agency code).
